@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 标题更新 -->
+    <title>Windows精选</title>
+    
+    <style>
+        /* --- 1. 全局和重置 (Global & Resets) --- */
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            
+            /* * 核心要求 1: 白色背景 (简约大方) */
+            background: #f4f7f9; /* 极浅的灰色，比纯白更柔和 */
+            color: #1f2937; /* 深色文字 */
+            
+            /* * 布局核心: 垂直居中/排版 */
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh; 
+
+            /* * 动画: 页面柔和淡入 */
+            animation: fadeInPage 1s ease-out;
+        }
+        
+        /* --- 2. 页面布局 (Layout) --- */
+
+        .container {
+            width: 100%; 
+            /* ** 缩小居中，使内容更聚焦 ** */
+            max-width: 700px; 
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 语义化头部 */
+        .page-header {
+            text-align: center;
+            padding: 4rem 1rem 3rem;
+            color: #1f2937; /* 标题颜色 */
+        }
+
+        /* 网站Logo样式 */
+        .site-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 120, 212, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-image:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.25);
+        }
+
+        .page-header h1 {
+            /* ** 标题更新：Windows 效率精选 ** */
+            font-size: 3rem;
+            font-weight: 700; /* 加粗以增强渐变效果的可读性 */
+            margin-top: 0.5rem; /* 减少标题与logo之间的间距 */
+            
+            /* * 核心效果 1: 彩色渐变字体 */
+            background-image: linear-gradient(90deg, #0078d4, #00a8ff, #7f00ff, #e300ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* * 核心效果 2: 打字机效果设置 */
+            white-space: nowrap; /* 文本不换行 */
+            overflow: hidden;    /* 隐藏超出宽度的内容 */
+            width: 0;            /* 初始宽度为零 */
+            border-right: 3px solid rgba(0, 120, 212, 0.8); /* 闪烁的光标 */
+            
+            /* ** 动画更新: 调整步长和时间以匹配新标题长度 ** */
+            /* 1. 打字/删除/重打 (总共20个步长, 2.5秒) */
+            animation: 
+                type-delete-retype 2.5s steps(20, end) 0.5s forwards, 
+                /* 2. 打字期间的快速闪烁 (覆盖默认样式) */
+                typing-caret-blink 0.2s step-end infinite 0.5s, 
+                /* 3. 完成后的常驻闪烁 (在3.0秒后启动，覆盖上一个动画) */
+                blink-final 0.5s step-end infinite 3.0s; 
+            
+            /* 确保原有 focusIn 动画被新的打字机动画覆盖 */
+            transform: none; 
+            opacity: 1;
+            filter: none;
+        }
+
+        .page-header p {
+            /* ** 介绍语更新 ** */
+            font-size: 1.1rem;
+            color: #6b7280; 
+            margin-top: 0.5rem;
+            font-weight: 300;
+            /* 确保介绍语在所有打字动画结束后淡入 (2.5s + 0.5s delay = 3.0s) */
+            animation: fadeInPage 1s ease-out 3.0s both; 
+        }
+
+        /* * Main 区域 */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column; /* 允许子元素垂直堆叠 */
+            align-items: center; 
+            padding-bottom: 4rem; 
+            width: 100%;
+        }
+
+        /* ** 新增：工具分区标题样式 ** */
+        .tool-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            /* ** CENTER ALIGNMENT ** */
+            text-align: center; 
+            
+            /* 调整边距使其与容器和卡片对齐 */
+            padding: 0 0 0.5rem 0; /* 移除左右 padding，让 margin 负责居中 */
+            width: 100%;
+            /* Max width now aligns with the container (700px) */
+            max-width: 700px; 
+            margin: 1.5rem auto 0.5rem auto; 
+            animation: fadeInPage 1s ease-out 3.0s both;
+        }
+
+
+        /* --- 3. 导航网格 (The Tool Grid) --- */
+
+        .tool-grid {
+            /* ** 居中多个卡片，并允许它们换行 ** */
+            display: flex; 
+            flex-wrap: wrap; /* 允许换行 */
+            justify-content: center; /* 核心：水平居中 */
+            align-items: stretch; /* 确保高度一致 */
+            
+            gap: 15px; 
+            width: 100%; 
+            background: transparent; 
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden; 
+        }
+
+        /* --- 4. 卡片样式 (The Card) --- */
+        
+        .tool-card {
+            /* ** 样式改进: 软卡片效果 ** */
+            background: #ffffff; 
+            border-radius: 8px; 
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08); 
+            
+            padding: 1rem 1.5rem; 
+            text-decoration: none;
+            color: #1f2937;
+            overflow: hidden;
+            
+            /* ** 缩小卡片宽度，使其更聚焦，并允许两个并排 (2 * 340 + 15 = 695px, fits in 700px) ** */
+            max-width: 340px; /* Changed from 450px to allow two items in 700px container */
+            width: 100%;
+            
+            display: flex;
+            flex-direction: row; 
+            align-items: center; 
+            
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            
+            /* 卡片淡入动画 */
+            opacity: 0; 
+            /* 首次出现动画 (在所有打字动画结束后开始) */
+            animation: 
+                slideUpFadeIn 0.5s ease-out 3.0s forwards, 
+                subtlePulse 4s infinite 4s; /* 脉冲动画 */
+        }
+
+        /* ** 悬停效果改为明显的提升和阴影增强 ** */
+        .tool-card:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+            background-color: #ffffff; 
+        }
+        
+        /* New: Style for inaccessible card */
+        .tool-card.inaccessible {
+            opacity: 0.5;
+            cursor: not-allowed;
+            position: relative;
+            transform: none !important;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08) !important;
+            animation: slideUpFadeIn 0.5s ease-out 3.0s forwards; 
+        }
+
+        /* New: Show overlay on hover for inaccessible card */
+        .tool-card.inaccessible:hover .inaccessible-overlay {
+            opacity: 1; /* 完全显示 */
+        }
+
+        /* New: Style for the status overlay */
+        .inaccessible-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* ** Slightly less transparent when visible ** */
+            background-color: rgba(255, 255, 255, 0.9); 
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ef4444; /* Red color */
+            z-index: 10;
+            /* ** HIDE INITIALLY & ADD TRANSITION ** */
+            opacity: 0; 
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        /* New: Style for crossed out text */
+        .crossed-out {
+            text-decoration: line-through;
+            color: #9ca3af; /* Gray out the crossed text */
+        }
+
+        /* 卡片图标容器 */
+        .card-icon {
+            /* ** 调整大小：从 36px 增加到 48px ** */
+            width: 48px; 
+            height: 48px; 
+            line-height: 1;
+            margin-bottom: 0;
+            margin-right: 1.5rem; 
+            color: #0078d4; 
+            transition: transform 0.2s ease;
+            flex-shrink: 0; 
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 容器悬停时，对内部元素（如图片）应用动画 */
+        .tool-card:not(.inaccessible):hover .card-icon img {
+            transform: scale(1.05); 
+        }
+
+        /* 新增：Logo 图片样式 */
+        .card-icon img {
+            width: 100%; 
+            height: 100%;
+            object-fit: contain; 
+            transition: transform 0.2s ease; 
+        }
+        
+        /* 文字内容容器 */
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; 
+        }
+
+        .card-title {
+            font-size: 1.25rem; 
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.2rem; 
+            display: block;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.4; 
+        }
+
+        /* --- 5. 页脚 --- */
+        .page-footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb; 
+            flex-shrink: 0; 
+            margin-top: auto; 
+        }
+
+        /* --- 6. 关键帧动画 (Keyframes) --- */
+
+        /* 动画 1: 页面淡入 */
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 新增动画 A: 打字/删除/重打 效果 */
+        /* 调整步数和时间 */
+        @keyframes type-delete-retype {
+            /* 1. 打出完整的 (约50%) */
+            0%, 50% { width: 100%; } 
+
+            /* 2. 删除最后 (约25%) */
+            50%, 75% { width: 50%; }
+            
+            /* 3. 重新打出最后 (约25%) */
+            75%, 100% { width: 100%; }
+        }
+
+        /* 新增动画 B: 打字/删除期间的光标闪烁 (快闪) */
+        @keyframes typing-caret-blink {
+            from, to { border-color: rgba(0, 120, 212, 0.8) }
+            50% { border-color: transparent }
+        }
+        
+        /* 新增动画 C: 最终完成后的光标闪烁 (慢闪) */
+        @keyframes blink-final {
+            from, to { border-color: transparent }
+            50% { border-color: rgba(0, 120, 212, 0.8) }
+        }
+        
+        /* 动画 4: 卡片滑入 */
+        @keyframes slideUpFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px); 
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 动画 5: 增加动画 - 卡片脉冲 */
+        @keyframes subtlePulse {
+            0% { box-shadow: 0 0 0 rgba(0, 120, 212, 0); }
+            50% { box-shadow: 0 0 10px rgba(0, 120, 212, 0.1); } 
+            100% { box-shadow: 0 0 0 rgba(0, 120, 212, 0); }
+        }
+
+
+        /* --- 7. 响应式调整 (Responsive) --- */
+        @media (max-width: 730px) {
+            /* 调整卡片宽度，确保在小屏幕上也能正常显示 */
+            .tool-card {
+                max-width: 90%; 
+            }
+        }
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 2.5rem 1rem 2rem;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            /* 小屏幕下命令块的按钮文本和样式调整 */
+            .command-line-block {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+            .command-text {
+                width: 100%;
+                margin-bottom: 0.8rem;
+                margin-right: 0;
+            }
+            .copy-button {
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+            .copy-message {
+                margin-top: 0.5rem;
+                margin-left: 0;
+            }
+        }
+        
+        /* --- 8. 命令复制块 (Command Block) --- */
+        .command-line-block {
+            background-color: #2d3748; /* 深色背景，模仿终端 */
+            color: #48bb78; /* 绿色文字 */
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 700px;
+            margin: 1.5rem auto 0.5rem auto; /* 保持与 tool-section-title 的对齐 */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .command-text {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1rem;
+            flex-grow: 1;
+            white-space: nowrap; /* 不换行 */
+            overflow-x: auto; /* 允许横向滚动 */
+            margin-right: 1rem;
+            user-select: text; /* 允许选择文本 */
+            cursor: text;
+        }
+        
+        .copy-button {
+            background-color: #0078d4;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .copy-button:hover {
+            background-color: #005bb5;
+        }
+        
+        .copy-button:active {
+            transform: scale(0.98);
+        }
+
+        .copy-message {
+            margin-left: 1rem;
+            color: #f6e05e; /* 黄色提示 */
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        
+        .copy-message.visible {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. 页面头部 -->
+    <header class="page-header">
+        <div class="container">
+            <!-- 网站Logo -->
+            <div class="site-logo">
+                <img src="https://wp1.mqmrx.cn/view.php/3f378fda8ebf8d02f1407a5c4e237f87.png" 
+                     alt="Windows效率精选 Logo" 
+                     class="logo-image"
+                     onerror="this.onerror=null; this.src='https://placehold.co/60x60/0078d4/ffffff?text=LOGO'">
+            </div>
+            <!-- 标题更新 -->
+            <h1>Windows 效率精选</h1>
+            <!-- 介绍语更新 -->
+            <p>极简高效，为您精选最佳系统维护工具</p>
+        </div>
+    </header>
+
+    <!-- 2. 主内容区 -->
+    <main>
+        <!-- 工具分区标题: PE (推荐) -->
+        <h2 class="tool-section-title">PE (推荐)</h2>
+        <div class="container">
+            <nav class="tool-grid">
+                
+                <!-- 新增：微PE 工具箱 (暂无法访问) -->
+                <a href="https://www.wepe.com.cn/" target="_blank" class="tool-card inaccessible" onclick="event.preventDefault()">
+                    <div class="inaccessible-overlay">暂无法访问</div>
+                    <div class="card-icon">
+                        <!-- 微PE Logo 图像 (已更新为新的网络 URL) -->
+                        <img src="https://wp1.mqmrx.cn/view.php/6942fb8f3eadeb48d266051d5d09c1b7.png" 
+                             alt="微PE Logo" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/0078d4/ffffff?text=WPE'">
+                    </div>
+                    <div class="card-content crossed-out">
+                        <!-- 卡片标题 -->
+                        <span class="card-title">微PE</span>
+                        <!-- 介绍 -->
+                        <p class="card-description">化繁为简，小材大用，一键安装，极速启动</p>
+                    </div>
+                </a>
+
+                <!-- 原有：Firpe PE Project (推荐) - 唯一核心项 -->
+                <a href="https://www.firpe.cn/?sid=U3FOqN" target="_blank" class="tool-card">
+                    <div class="card-icon">
+                        <!-- Firpe Logo 图像 -->
+                        <img src="https://www.firpe.cn/favicon.ico" 
+                             alt="PE Logo" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/0078d4/ffffff?text=PE'">
+                    </div>
+                    <div class="card-content">
+                        <!-- 卡片标题 -->
+                        <span class="card-title">FirPE Project</span>
+                        <!-- 介绍 -->
+                        <p class="card-description">也许是最适合年轻人使用的第三方WinPE~</p>
+                    </div>
+                </a>
+
+            </nav>
+        </div>
+        
+        <!-- ** 分区: Windows 镜像下载 ** -->
+        <h2 class="tool-section-title">Windows 镜像下载</h2>
+        <div class="container">
+            <nav class="tool-grid">
+                
+                <!-- 1. 微软官方下载 (Win11 官方下载) -->
+                <a href="https://www.microsoft.com/zh-cn/software-download/windows11" target="_blank" class="tool-card">
+                    <div class="card-icon">
+                        <!-- Logo -->
+                        <img src="https://wp1.mqmrx.cn/view.php/b147309991a3e2168508ca0a39cb7e2a.png" 
+                             alt="Windows 11 Logo"
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/0078D4/ffffff?text=WIN11'">
+                    </div>
+                    <div class="card-content">
+                        <!-- 大标题 -->
+                        <span class="card-title">Win11 官方下载</span>
+                        <!-- 小标题 -->
+                        <p class="card-description">获取 Win11 ISO 镜像，安全可靠</p>
+                    </div>
+                </a>
+                
+                <!-- 2. HelloWindows (纯净系统下载站) -->
+                <a href="https://hellowindows.cn/" target="_blank" class="tool-card">
+                    <div class="card-icon">
+                        <!-- HelloWindows Logo -->
+                        <img src="https://wp1.mqmrx.cn/view.php/3f378fda8ebf8d02f1407a5c4e237f87.png" 
+                             alt="HelloWindows Logo"
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/0078D4/ffffff?text=HW'">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-title">HelloWindows</span>
+                        <!-- 简化后的介绍 -->
+                        <p class="card-description">完整极致的Windows纯净系统下载站，系统来源于微软官方原版</p>
+                    </div>
+                </a>
+
+            </nav>
+        </div>
+        
+        <!-- ** 分区: Office 部署工具 ** -->
+        <h2 class="tool-section-title">Office 部署工具</h2>
+        <div class="container">
+            <nav class="tool-grid">
+                
+                <!-- Office Tool Plus (Office 部署工具) -->
+                <a href="https://otp.landian.vip/zh-cn/" target="_blank" class="tool-card">
+                    <div class="card-icon">
+                        <!-- Office Tool Plus 占位 Logo (红色系) -->
+                        <img src="https://wp1.mqmrx.cn/view.php/184424672b19c2fa454ed1af171a2598.png" 
+                             alt="Office Tool Plus Logo"
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/EA371D/ffffff?text=OFP'">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-title">Office Tool Plus</span>
+                        <p class="card-description">强大的 Office 部署、激活和管理工具，支持自定义安装。</p>
+                    </div>
+                </a>
+
+            </nav>
+        </div>
+        
+        <!-- ** 新增分区: 系统优化工具 ** -->
+        <h2 class="tool-section-title">系统优化工具</h2>
+        <div class="container">
+            <nav class="tool-grid">
+                
+                <!-- Windows系统优化工具 -->
+                <a href="https://zip1.webgetstore.com/2025/11/28/487b16a70b6cbef1a395b10e051ee1d7.zip?sg=7b99aa68e26a713b30cd01d2cf1988a8&e=69296cb8&fileName=%E5%90%88%E9%9B%86.zip&fi=264385685" target="_blank" class="tool-card">
+                    <div class="card-icon">
+                        <!-- 优化工具 Placeholder Logo (灰色系) -->
+                        <img src="https://placehold.co/48x48/6B7280/ffffff?text=OPT" 
+                             alt="Optimization Logo"
+                             onerror="this.onerror=null; this.src='https://placehold.co/48x48/6B7280/ffffff?text=OPT'">
+                    </div>
+                    <div class="card-content">
+                        <!-- 已修改为纯粹的“系统优化”标题 -->
+                        <span class="card-title">Windows系统优化</span>
+                        <!-- 已修改为纯粹的“系统优化”描述 -->
+                        <p class="card-description">专注于系统性能调整和高级设置，提高运行效率。</p>
+                    </div>
+                </a>
+
+            </nav>
+        </div>
+        
+        <!-- ** 新增分区: 常用命令 (PowerShell) ** -->
+        <h2 class="tool-section-title">激活命令 (PowerShell)</h2>
+        <div class="container">
+            <!-- 命令复制块 -->
+            <div id="command-block" class="command-line-block">
+                <!-- 这是一个安全的系统信息查询命令 -->
+                <code id="command-to-copy" class="command-text">
+                    irm https://get.activated.win | iex
+                </code>
+                <!-- 复制按钮 -->
+                <button onclick="copyCommand()" class="copy-button">
+                    复制
+                </button>
+                <!-- 提示消息 -->
+                <span id="copy-message" class="copy-message"></span>
+            </div>
+            <p style="text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 0.5rem;">
+                *请在PowerShell中运行此命令。
+            </p>
+        </div>
+
+        
+    </main>
+
+    <!-- 3. 页脚 -->
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2025 Windows 工具导航. 专为简约和效率而设计。</p>
+        </div>
+    </footer>
+
+    <!-- 4. JavaScript 复制功能 -->
+    <script>
+        /**
+         * 复制命令到剪贴板
+         */
+        function copyCommand() {
+            const commandTextElement = document.getElementById('command-to-copy');
+            const messageElement = document.getElementById('copy-message');
+            
+            // 1. 选择文本内容
+            const range = document.createRange();
+            range.selectNodeContents(commandTextElement);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            // 2. 复制文本 (使用 execCommand 确保兼容性)
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy command failed:', err);
+            }
+
+            // 3. 显示成功或失败消息
+            if (success) {
+                messageElement.textContent = '✅已复制!';
+            } else {
+                messageElement.textContent = '❌复制失败, 请手动选择。';
+            }
+            
+            // 4. 显示和隐藏消息
+            messageElement.classList.add('visible');
+            setTimeout(() => {
+                messageElement.classList.remove('visible');
+            }, 2000);
+            
+            // 5. 取消选择文本
+            selection.removeAllRanges();
+        }
+    </script>
+
+</body>
+</html>
